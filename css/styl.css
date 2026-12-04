@@ -1,0 +1,129 @@
+body{
+animation:bgAnimation;
+animation-timeline:scroll();
+}
+@keyframes bgAnimation{
+    from{
+        background-color: white;
+        color:black;
+    }
+    to{
+        background-color: black;
+        color:white;
+    }
+}
+
+/* nagłówek - 24.11*/
+header{
+    background-color: blue;
+}
+header h1{
+    font-size: 40px;
+    color: bisque;
+    text-shadow: 2px 2px 4px black;
+}
+nav{
+    background-color: crimson;
+    
+}
+/* Carousel */
+img{
+    width:200px;
+    height:300px;
+}
+.Carousel_News_container{
+    display: flex;
+    width:100%;
+    height:300px;
+    overflow-x:scroll;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+}
+
+.BlockElement{
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    scroll-snap-align:center;
+    margin:10px;
+}
+/* end of Carousel */
+
+/* semantic */
+header, nav{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    gap:10px;
+}
+nav{
+    padding:10px;
+    width: 100%;
+} 
+#Setting{
+    user-select: none; 
+    cursor: pointer;
+}
+aside{
+  width:100%;
+  float:right;
+}
+
+main{
+   float:left;
+}
+aside{
+    float:right;
+}
+
+footer{
+    width:100%;
+    overflow:hidden;
+}
+ /*nowosci z index.html*/
+.nowosci_index{
+    text-align: center;
+}
+/* end of semantic */
+/* Other */
+.Text-Test{
+    width:100px;
+    height:100%;
+    display:flex;
+    overflow:hidden;
+    flex-wrap: wrap;
+}
+
+/* end of other */
+
+/* button or other useful tags */
+a{
+    text-decoration: none;
+    color:black;   
+}
+
+.btn_baseDesign{
+align-content: center; 
+border-radius:30px;
+color:black;
+font-size:auto;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+margin: 3px;
+opacity:0.3;
+width:auto;
+min-height: 20px;
+min-width: 30px;
+
+&:hover{
+opacity:0.6;
+background-color: green;
+color:aliceblue;
+}
+
+&:active{
+background-color: darkgreen; 
+opacity:1;
+}
+}
+/*end of button or other useful tags */
