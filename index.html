@@ -4,72 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Kyrylo i Danylo">
-    <meta name="description" content="Aurelian - Przedszkola w Polsce">
+    <meta name="description" content="Aurelian - Przedszkole terapeutyczne i integracyjne">
     <title>Aurelian</title>
-    <link rel="Stylesheet" href="css/styl.css">
-    <link rel="icon" href="src/Austria.svg" type="image/x-icon">
+    <link rel="stylesheet" href="css/styl.css">
+    <link rel="icon" href="src/Austria.svg" type="image/svg+xml">
 </head>
 <body>
+
 <header>
-        <h1>Aurelian</h1>      
+    <h1 class="index_header">Aurelian</h1>
+    <!-- Podtytuł pod głównym tytułem -->
+    <p></p>
 </header>
-<main>
+
 <nav>
-<!--informacja o szkole--> 
-    <a href="index.html">Strona główna</a>
-    <a href="pracownicy.html">Pracownicy</a>
-    <a href="rodzice.html">Rodzice</a>
-    <a href="raport.html">Raport</a>
-    <a href="registration.html">Rejestracja</a>
-    <input id="InformationSearch" type="text" placeholder="Poszuk Informacji"> 
+    <!-- Linki do sekcji na tej stronie -->
+    <a href="#o_nas"></a>
+    <a href="#oferta"></a>
+    <a href="Registration.html">Rejestracja</a>
+    <a href="SchoolNews.html">Nowości</a>
+    <a href="cennik.html">Cennik</a>
+    <a href="kontakt.html">Kontakt</a>
+    <br>
+    <input id="InformationSearch" type="text" placeholder="Poszuk Informacji">
     <button class="btn_baseDesign">Poszuk</button>
-         <div id="Setting"> </div>
 </nav>
-<details>
-        <summary>Ustawienia Strony</summary>
-        <ul>
-            <li>Zmiana koloru</li>
-            <li>Konto</li>
-            <li>Rejestracja</li>
-        </ul>
- </details>
 
+<main>
 
-<button id="Open_Dialog_Window">Otworzyć</button>
-<dialog id="modal">
-    <h1>Hello world</h1>
-    <form>
-        <button id="Close_Dialog_Window">Zamknąć</button>
-    </form>
-</dialog>
-   
+    <!-- Sekcja powitalna z opisem atmosfery i warunków w przedszkolu-->
+    <section class="hero"></section>
 
+    <!-- Sekcja o historii placówki oraz założycielce i kadrze -->
+    <section class="o_nas" id="o_nas"></section>
 
- <!-- текст для тестов  -->
-<div class="Text-Test"> 
-<p>Lorem ipsum dolor sit  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Libero odio culpa corrupti accusantium officia facere! Quo ex aliquid, accusantium eos fugiat iste laborum soluta et iure officia! Ut, deserunt est.
+    <!-- Sekcja ze statystykami w liczbach -->
+    <section class="statystyki"></section>
+
+    <!-- Sekcja o indywidualnej opiece i pracy ze specjalnymi potrzebami -->
+    <section class="opieka"></section>
+
+    <!-- Sekcja programu edukacyjnego i zajęć dodatkowych-->
+    <section class="oferta" id="oferta"></section>
+
+    <!-- Sekcja oferty terapeutycznej-->
+    <section class="terapia"></section>
+
+    <aside>
+        <b>jarona</b>
+    </aside>
+
 </main>
-<aside>
-<b>jarona</b>
-</aside>
+
 <footer>
-<h2 class="nowosci_index">Nowości</h2>
+    <!-- Nagłówek sekcji aktualności;-->
+    <h2 class="footer_title"></h2>
     <div class="Carousel_News_container">
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"> <img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
     </div>
-<b>©Copyright bla bla bla</b>
+    <b>©Copyright bla bla bla</b>
 </footer>
- <script src="js/script.js"></script>
+
+<script src="js/script.js"></script>
 </body>
 </html>
