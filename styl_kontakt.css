@@ -1,0 +1,14 @@
+.telefon{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mail{
+      display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mail a{
+    text-decoration: none;
+    color:black;
+}

@@ -1,0 +1,69 @@
+#container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items: center;
+    margin: 0 auto;
+    gap:15px;
+    width:500px;
+    height: 500px;
+    background-color: rgb(119, 189, 255);
+    border: 1px solid black;
+    border-radius: 30px;
+} 
+body{
+background-color:#00ffff;
+background: linear-gradient (rgb(238, 3, 3), rgb(246, 252, 223));
+} 
+nav input{
+    display:flex;
+    flex-direction:row ;
+    align-items: center;
+    gap:10px;
+    margin: 10px;
+}
+a{
+    margin:10px;
+    text-decoration: none;
+    color:rgb(90, 90, 90);
+    
+    &:hover{
+        color:rgb(156, 88, 88);
+    }
+    &:active{
+       color:black;
+    }
+}
+input[type=text], input[type=password],input[type=submit]{
+color:black;
+border:1px solid black;
+background-color:transparent;
+}
+input[type=text], input[type=password]{
+width:350px;
+height:30px;
+border-radius:20px;
+}
+input[type=submit]{
+   width:250px;
+   height:50px;
+   border-radius:20px;
+&:hover{
+   color:rgb(0, 0, 0);
+   background-color: rgb(253, 255, 255);
+}
+&:active{
+    color:rgb(0, 0, 0);
+
+}
+}
+*{
+    text-align: center;
+}
+p>a{
+color:blue;
+}
+select{
+    background-color: transparent;
+}
+

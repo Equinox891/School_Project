@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/styl.css" />
+    <link rel="stylesheet" href="css/styl_cennik.css" />
+    <script>
+
+    </script>
+</head>
+<body>
+    <header><h1>Cennik</h1></header>
+    <nav>
+        <a href="index.html">Strona Główna</a>
+        <a href ="SchoolNews.html">Nowości</a>
+        <a href ="kontakt.html">Kontakt</a> 
+        <a href ="cennik.html">Cennik</a>
+    </nav>
+    <main>
+       
+    <p id="answer"></p>
+        
+        <script>
+            let Month = document.getElementById("num_of_months");
+            let Group = document.getElementById("group_choice");
+            var ans = document.getElementById("answer");
+            if (Group == "gr. A") {
+                console.log("Alibaba");
+            } else {
+                console.log("Nie Alibaba");
+            }
+            ans.innerHTML(Month, " ", Group);
+        function count( a, b) {
+            return a * b * Group; 
+        }
+        </script>
+    </main>
+    <aside>
+         <form method="post">
+            <fieldset>
+                <legend>Wprowadż dane</legend>
+            <label for="month">Wskaż ilość miesięcy:</label>
+            <input type="number" id="num_of_months" min="1" max="60" required />
+            <label for="Group">Wybierz Grupę</label>
+            <select id="group_choice">
+                <option>gr. A</option>
+                <option>gr. B</option>
+                <option>gr. C</option>
+            </select>
+            <input type="submit" value="Wyślij" onclick="count(Month, Group)"/>
+
+        </fieldset>
+    </form>
+        <p id="answer"></p>
+    </aside>
+</body>
+</html>

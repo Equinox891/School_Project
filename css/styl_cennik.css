@@ -1,0 +1,10 @@
+fieldset{
+    display:flex;
+    flex-direction: column;
+   justify-content: center;
+   align-items: center;
+}
+input[type=""]{
+    width: 300px;
+    text-align: center;
+}
