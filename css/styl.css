@@ -11,7 +11,8 @@ body {
     line-height: 1.6;
 }
 
-h1 { font-size: 40px; color: #8b2e2e; }
+h1 { font-size: 40px; 
+    color: #8b2e2e; }
 h2 { 
     font-size: 28px; 
     color: #8b2e2e; 
@@ -20,7 +21,7 @@ h2 {
 h3 { 
     font-size: 20px; 
     color: #8b2e2e; 
-    margin: 15px 0 10px; }
+    margin: 15px 0 0 10px; }
 
 p  { margin-bottom: 12px; }
 ul { margin: 10px 0 15px 25px; }
@@ -135,15 +136,20 @@ main section {
 }
 
 .stat p {
+    color: #008080;
     font-size: 15px;
     margin-bottom: 0;
 }
 
+.oferta p{
+    text-align: center;
+    padding-top: 10px;
+}
 aside {
-    background-color: #f5e3e1;
+    background-color: #8b2e2e;
     padding: 20px;
     border-radius: 12px;
-    color: #FFFACD;
+    color: #fffacd;
     text-align: center;
     margin-bottom: 20px;
 }
