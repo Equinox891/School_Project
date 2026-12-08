@@ -1,10 +1,16 @@
 fieldset{
     display:flex;
     flex-direction: column;
-   justify-content: center;
-   align-items: center;
+    justify-content: center;
+    align-items: center;
+    border:3px solid black;
+    width:350px;
 }
-input[type=""]{
+input[type="number"], select{
     width: 300px;
     text-align: center;
+}
+button{
+    width:150px;
+    border-radius: 30px;
 }

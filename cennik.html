@@ -16,29 +16,10 @@
         <a href="index.html">Strona Główna</a>
         <a href ="SchoolNews.html">Nowości</a>
         <a href ="kontakt.html">Kontakt</a> 
-        <a href ="cennik.html">Cennik</a>
+        <a href ="Log_In.html">Logowanie</a>
     </nav>
     <main>
-       
-    <p id="answer"></p>
-        
-        <script>
-            let Month = document.getElementById("num_of_months");
-            let Group = document.getElementById("group_choice");
-            var ans = document.getElementById("answer");
-            if (Group == "gr. A") {
-                console.log("Alibaba");
-            } else {
-                console.log("Nie Alibaba");
-            }
-            ans.innerHTML(Month, " ", Group);
-        function count( a, b) {
-            return a * b * Group; 
-        }
-        </script>
-    </main>
-    <aside>
-         <form method="post">
+       <form method="post">
             <fieldset>
                 <legend>Wprowadż dane</legend>
             <label for="month">Wskaż ilość miesięcy:</label>
@@ -49,11 +30,11 @@
                 <option>gr. B</option>
                 <option>gr. C</option>
             </select>
-            <input type="submit" value="Wyślij" onclick="count(Month, Group)"/>
+           <br><button onclick="count(a,b)">Wyślij</button>
 
         </fieldset>
     </form>
-        <p id="answer"></p>
-    </aside>
+    <p id="answer"></p>
+    </main>
 </body>
 </html>

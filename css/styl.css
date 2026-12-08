@@ -1,3 +1,11 @@
+@keyframes Animation_background{
+    from{
+       background-color: #ffd684; 
+    }
+    to{
+        background-color: #ffffff;
+    }
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -9,6 +17,7 @@ body {
     background-color: #faf6ee;
     color: #3b2f2f;
     line-height: 1.6;
+    animation: Animation_background 10s infinite ease alternate;
 }
 
 h1 { font-size: 40px; 
@@ -29,9 +38,9 @@ li { margin-bottom: 5px; }
 
 a {
     text-decoration: none;
-    color: #8b2e2e;
+    color: #000000;
 }
-a:hover { color: #c45a4a; }
+a:hover { color: #ffffff; }
 
 header {
     background-color: #008080;
@@ -149,9 +158,11 @@ aside {
     background-color: #8b2e2e;
     padding: 20px;
     border-radius: 12px;
-    color: #fffacd;
+    color: #ffffff;
     text-align: center;
     margin-bottom: 20px;
+    float:left;
+    position:fixed;
 }
 
 footer {
