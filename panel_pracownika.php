@@ -1,10 +1,5 @@
 <?php
-    session_start();
-
-    if (!isset($_SESSION['id_pracownika'])) {
-        header("Location: logowanie.php");
-        exit;
-    }
+session_start();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -18,25 +13,30 @@
 <body>
     <header>
         <h1>Panel pracownika</h1>
-        <p>Zalogowano jako: <?php echo $_SESSION['imie'] . " " . $_SESSION['nazwisko']; ?> (<?php echo $_SESSION['stanowisko']; ?>)</p>
+        <p>Zalogowano jako: 
+            <?php 
+                echo $_SESSION['imie'] . " " . $_SESSION['nazwisko']; 
+            ?>
+        </p>
     </header>
     <nav>
         <a href="index.php">Strona Główna</a>
         <a href="nowosci.php">Nowości</a>
         <a href="kontakt.php">Kontakt</a>
         <a href="cennik.php">Cennik</a>
-        <a href="wyloguj.php">Wyloguj</a>
+        <a href="wyloguj.php" onclick="return potwierdzWylogowanie()">Wyloguj</a>
     </nav>
-
     <main>
         <section>
-            <h2>Witaj, 
-            <?php 
-                echo $_SESSION['imie']; 
-            ?>!</h2>
-            <p>Twoje stanowisko: <b><?php echo $_SESSION['stanowisko']; ?></b></p>
+            <h2>Witaj, <?php echo $_SESSION['imie']; ?>!</h2>
+            <p>Twoje stanowisko: <b>
+                <?php 
+                    echo $_SESSION['stanowisko']; 
+                ?>
+            </b></p>
             <p>Dostęp do pełnego panelu ma tylko dyrektor.</p>
         </section>
     </main>
+<script src="js/script.js"></script>
 </body>
 </html>
