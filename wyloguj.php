@@ -1,6 +1,6 @@
 <?php
-session_start();
-session_destroy();
-header("Location: logowanie.php");
-exit;
+    session_start();
+    session_destroy();
+    header("Location: logowanie.php");
+    exit;
 ?>
