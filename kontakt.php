@@ -6,10 +6,13 @@
     <title>Kontakt</title>
     <link rel="stylesheet" href="css/styl.css">
     <link rel="stylesheet" href="css/styl_kontakt.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
 </head>
 <body>
 <?php
-$polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
+    $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
 ?>
     <header><h1>Kontakt</h1></header>
     <nav>
@@ -23,12 +26,14 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
         <section>
             <h2>Napisz, albo zadzwoń do nas!</h2>
             <p>Nasz zespół liczy obecnie
-                <b><?php
-                    $sql = "SELECT COUNT(*) AS ile FROM pracownicy";
-                    $wynik = mysqli_query($polaczenie, $sql);
-                    $r = mysqli_fetch_array($wynik);
-                    echo $r['ile'];
-                ?></b>
+                <b>
+                    <?php
+                        $sql = "SELECT COUNT(*) AS ile FROM pracownicy";
+                        $wynik = mysqli_query($polaczenie, $sql);
+                        $r = mysqli_fetch_array($wynik);
+                        echo $r['ile'];
+                    ?>
+                </b>
                 pracowników.
             </p>
 
@@ -51,15 +56,15 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
                     <th>Stopień awansu</th>
                 </tr>
                 <?php
-                $sql = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awans FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
-                $wynik = mysqli_query($polaczenie, $sql);
-                while ($wiersz = mysqli_fetch_array($wynik)) {
-                    echo "<tr>";
-                    echo "<td>" . $wiersz['imie'] . " " . $wiersz['nazwisko'] . "</td>";
-                    echo "<td>" . $wiersz['specjalizacja'] . "</td>";
-                    echo "<td>" . $wiersz['stopien_awansu'] . "</td>";
-                    echo "</tr>";
-                }
+                    $sql = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awans FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
+                    $wynik = mysqli_query($polaczenie, $sql);
+                    while ($wiersz = mysqli_fetch_array($wynik)) {
+                        echo "<tr>";
+                        echo "<td>" . $wiersz['imie'] . " " . $wiersz['nazwisko'] . "</td>";
+                        echo "<td>" . $wiersz['specjalizacja'] . "</td>";
+                        echo "<td>" . $wiersz['stopien_awansu'] . "</td>";
+                        echo "</tr>";
+                    }
                 ?>
             </table>
         </section>
