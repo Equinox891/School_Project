@@ -1,0 +1,53 @@
+aside {
+    background-color: #8b5e3c;
+    padding: 20px;
+    border-radius: 12px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+aside a {
+    display: block;
+    color: #ffffff;
+    padding: 5px 0;
+}
+
+aside a:hover {
+    color: #d4b483;
+    text-decoration: none;
+}
+
+.hero {
+    background-color: #f5e3e1;
+}
+
+.statystyki {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #6b7f4e;
+    color: #f7f3e8;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stat {
+    flex: 1;
+    min-width: 150px;
+}
+
+.stat b {
+    display: block;
+    font-size: 32px;
+    color: #d4b483;
+}
+
+.stat p {
+    font-size: 15px;
+    margin-bottom: 0;
+}
