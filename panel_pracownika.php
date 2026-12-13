@@ -8,7 +8,7 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel pracownika</title>
     <link rel="stylesheet" href="css/styl.css">
-    <link rel="stylesheet" href="css/styl_Log_in.css">
+    <link rel="stylesheet" href="css/styl_logowanie.css">
 </head>
 <body>
     <header>
