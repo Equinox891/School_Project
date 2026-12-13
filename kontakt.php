@@ -56,7 +56,7 @@
                     <th>Stopień awansu</th>
                 </tr>
                 <?php
-                    $sql = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awans FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
+                    $sql = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awansu FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
                     $wynik = mysqli_query($polaczenie, $sql);
                     while ($wiersz = mysqli_fetch_array($wynik)) {
                         echo "<tr>";
