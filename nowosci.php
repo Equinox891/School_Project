@@ -23,15 +23,6 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
     </nav>
     <main>
         <div id="container">
-            <?php
-            $sql = "SELECT id_dziecka FROM dzieci ORDER BY id_dziecka LIMIT 12";
-            $wynik = mysqli_query($polaczenie, $sql);
-            while ($wiersz = mysqli_fetch_array($wynik)) {
-                echo '<section class="news_element">';
-                echo '<img src="src/Austria.svg" alt="Zdjęcie">';
-                echo '</section>';
-            }
-            ?>
         </div>
     </main>
 <?php mysqli_close($polaczenie); ?>
