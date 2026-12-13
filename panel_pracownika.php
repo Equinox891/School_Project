@@ -11,10 +11,6 @@ session_start();
     <link rel="stylesheet" href="css/styl_Log_in.css">
 </head>
 <body>
-<?php
-$polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
-$idPracownika = $_SESSION['id_pracownika'];
-?>
 <header>
     <h1>Panel pracownika</h1>
     <p>Zalogowano jako: <?php echo $_SESSION['imie'] . " " . $_SESSION['nazwisko']; ?></p>
@@ -35,6 +31,8 @@ $idPracownika = $_SESSION['id_pracownika'];
     <section>
         <h2>Twoja grupa</h2>
         <?php
+        $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
+        $idPracownika = $_SESSION['id_pracownika'];
         $zapytanie = "SELECT id_nauczyciela, specjalizacja FROM nauczyciele WHERE id_pracownika = $idPracownika";
         $wynik = mysqli_query($polaczenie, $zapytanie);
         $nauczyciel = mysqli_fetch_array($wynik);
