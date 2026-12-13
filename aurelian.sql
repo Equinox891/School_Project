@@ -1,4 +1,3 @@
-
 CREATE TABLE pracownicy (
     id_pracownika     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     imie              VARCHAR(50)  NOT NULL,
@@ -110,10 +109,12 @@ SELECT
          ELSE ELT(1 + (n MOD 6), 'Tomasz','Piotr','Marek','Paweł','Krzysztof','Michał')
     END,
     CASE WHEN n % 2 = 1
-         THEN ELT(1 + (n MOD 10), 'Nowak','Kowalska','Wiśniewska','Wójcik','Kowalczyk',
-                                 'Kamińska','Lewandowska','Zielińska','Szymańska','Woźniak')
-         ELSE ELT(1 + (n MOD 10), 'Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk',
-                                 'Kamiński','Lewandowski','Zieliński','Szymański','Woźniak')
+         THEN ELT(1 + (((n + 1) DIV 2) MOD 10),
+                  'Nowak','Kowalska','Wiśniewska','Wójcik','Kowalczyk',
+                  'Kamińska','Lewandowska','Zielińska','Szymańska','Woźniak')
+         ELSE ELT(1 + (((n + 1) DIV 2) MOD 10),
+                  'Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk',
+                  'Kamiński','Lewandowski','Zieliński','Szymański','Woźniak')
     END,
     CONCAT(
         LPAD(70 + (n MOD 30), 2, '0'),
@@ -136,10 +137,12 @@ SELECT
          ELSE ELT(1 + (n MOD 8), 'Antoni','Jan','Aleksander','Filip','Jakub','Szymon','Kacper','Mikołaj')
     END,
     CASE WHEN n % 2 = 1
-         THEN ELT(1 + (n MOD 10), 'Nowak','Kowalska','Wiśniewska','Wójcik','Kowalczyk',
-                                 'Kamińska','Lewandowska','Zielińska','Szymańska','Woźniak')
-         ELSE ELT(1 + (n MOD 10), 'Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk',
-                                 'Kamiński','Lewandowski','Zieliński','Szymański','Woźniak')
+         THEN ELT(1 + (((n + 1) DIV 2) MOD 10),
+                  'Nowak','Kowalska','Wiśniewska','Wójcik','Kowalczyk',
+                  'Kamińska','Lewandowska','Zielińska','Szymańska','Woźniak')
+         ELSE ELT(1 + (((n + 1) DIV 2) MOD 10),
+                  'Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk',
+                  'Kamiński','Lewandowski','Zieliński','Szymański','Woźniak')
     END,
     CONCAT(
         LPAD(19 + (n MOD 4), 2, '0'),
