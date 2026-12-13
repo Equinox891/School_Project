@@ -8,9 +8,6 @@
     <link rel="stylesheet" href="css/styl_cennik.css">
 </head>
 <body>
-<?php
-$polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
-?>
     <header><h1>Cennik</h1></header>
     <nav>
         <a href="index.php">Strona Główna</a>
@@ -29,74 +26,53 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
                     <th>Cena za miesiąc</th>
                 </tr>
                 <?php
-                    $sql = "SELECT d.grupa, COUNT(DISTINCT d.id_dziecka) AS ile_dzieci FROM dzieci d GROUP BY d.grupa ORDER BY d.grupa";
-                    $wynik = mysqli_query($polaczenie, $sql);
-                    while ($wiersz = mysqli_fetch_array($wynik)) {
-                        $grupa = $wiersz['grupa'];
-                        $cena = 0;
-                        if ($grupa == "Biedronki") { $cena = 800; }
-                        if ($grupa == "Słoneczka") { $cena = 1000; }
-                        if ($grupa == "Pszczółki") { $cena = 1200; }
-                        if ($grupa == "Motylki") { $cena = 900; }
-                        if ($grupa == "Żabki") { $cena = 1100; }
-                        if ($grupa == "Krasnoludki") { $cena = 950; }
-                        if ($grupa == "Sowy") { $cena = 1050; }
-                        if ($grupa == "Liski") { $cena = 1150; }
+                $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
+                $zapytanie = "SELECT d.grupa, COUNT(DISTINCT d.id_dziecka) AS ile_dzieci FROM dzieci d GROUP BY d.grupa ORDER BY d.grupa";
+                $wynik = mysqli_query($polaczenie, $zapytanie);
+                while ($wiersz = mysqli_fetch_array($wynik)) {
+                    $nazwaGrupy = $wiersz['grupa'];
+                    $cenaZaMiesiac = 0;
+                    if ($nazwaGrupy == "Biedronki") { $cenaZaMiesiac = 800; }
+                    if ($nazwaGrupy == "Słoneczka") { $cenaZaMiesiac = 1000; }
+                    if ($nazwaGrupy == "Pszczółki") { $cenaZaMiesiac = 1200; }
+                    if ($nazwaGrupy == "Motylki") { $cenaZaMiesiac = 900; }
+                    if ($nazwaGrupy == "Żabki") { $cenaZaMiesiac = 1100; }
+                    if ($nazwaGrupy == "Krasnoludki") { $cenaZaMiesiac = 950; }
+                    if ($nazwaGrupy == "Sowy") { $cenaZaMiesiac = 1050; }
+                    if ($nazwaGrupy == "Liski") { $cenaZaMiesiac = 1150; }
 
-                        echo "<tr>";
-                        echo "<td>" . $grupa . "</td>";
-                        echo "<td>" . $wiersz['ile_dzieci'] . "</td>";
-                        echo "<td>" . $cena . " zł</td>";
-                        echo "</tr>";
-                    }
+                    echo "<tr>";
+                    echo "<td>" . $nazwaGrupy . "</td>";
+                    echo "<td>" . $wiersz['ile_dzieci'] . "</td>";
+                    echo "<td>" . $cenaZaMiesiac . " zł</td>";
+                    echo "</tr>";
+                }
                 ?>
             </table>
         </section>
 
         <section>
             <h2>Oblicz koszt pobytu</h2>
-            <form method="post">
-                <fieldset>
-                    <legend>Wprowadź dane</legend>
-                    <label for="num_of_months">Wskaż ilość miesięcy:</label>
-                    <input type="number" id="num_of_months" name="miesiace" min="1" max="60" required>
-                    <label for="group_choice">Wybierz grupę:</label>
-                    <select id="group_choice" name="grupa">
-                        <?php
-                            $sql = "SELECT DISTINCT grupa FROM dzieci ORDER BY grupa";
-                            $wynik = mysqli_query($polaczenie, $sql);
-                            while ($g = mysqli_fetch_array($wynik)) {
-                                echo "<option>" . $g['grupa'] . "</option>";
-                            }
-                        ?>
-                    </select>
-                    <button type="submit" name="submit">Wyślij</button>
-                </fieldset>
-            </form>
+            <fieldset>
+                <legend>Wprowadź dane</legend>
+                <label for="il_miesiecy">Wskaż ilość miesięcy:</label>
+                <input type="number" id="il_miesiecy" min="1" max="60" value="1">
 
-            <?php
-                if (isset($_POST['submit'])) {
-                    $miesiace = (int)$_POST['miesiace'];
-                    $grupa = $_POST['grupa'];
-
-                    $cena = 0;
-                    if ($grupa == "Biedronki") { $cena = 800; }
-                    if ($grupa == "Słoneczka") { $cena = 1000; }
-                    if ($grupa == "Pszczółki") { $cena = 1200; }
-                    if ($grupa == "Motylki") { $cena = 900; }
-                    if ($grupa == "Żabki") { $cena = 1100; }
-                    if ($grupa == "Krasnoludki") { $cena = 950; }
-                    if ($grupa == "Sowy") { $cena = 1050; }
-                    if ($grupa == "Liski") { $cena = 1150; }
-
-                    $koszt = $miesiace * $cena;
-                    echo "<p id='answer'>Koszt: " . $koszt . " zł</p>";
-                }
-            ?>
+                <label for="grupa">Wybierz grupę:</label>
+                <select id="grupa">
+                    <?php
+                    $zapytanie = "SELECT DISTINCT grupa FROM dzieci ORDER BY grupa";
+                    $wynik = mysqli_query($polaczenie, $zapytanie);
+                    while ($wiersz = mysqli_fetch_array($wynik)) {
+                        echo "<option>" . $wiersz['grupa'] . "</option>";
+                    }
+                    mysqli_close($polaczenie);
+                    ?>
+                </select>
+            </fieldset>
+            <p id="wynik"></p>
         </section>
     </main>
-<?php 
-    mysqli_close($polaczenie); 
-?>
+<script src="js/script.js"></script>
 </body>
 </html>
