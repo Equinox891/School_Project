@@ -6,13 +6,9 @@
     <title>Przedszkola Aurelian</title>
     <link rel="stylesheet" href="css/styl.css">
     <link rel="stylesheet" href="css/styl_index.css">
-    <link rel="icon" href="src/Austria.svg" type="image/svg+xml">
+    <link rel="icon" href="src/header_icon.jpeg" type="image/jpeg">
 </head>
 <body>
-<?php
-$polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
-?>
-
 <header>
     <h1 class="index_header">Aurelian</h1>
     <p>przedszkole terapeutyczne i integracyjne</p>
@@ -34,7 +30,6 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
     </div>
 </aside>
 <main>
-
     <section class="hero" id="Atmosfera">
         <h3>Atmosfera</h3>
         <p>Aurelian to przestrzeń, w której każde dziecko może poczuć się wyjątkowo i bezpiecznie. W naszym prywatnym przedszkolu oferujemy wyjątkowe warunki do rozwoju dzieci w każdym wieku.</p>
@@ -51,10 +46,11 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
         <section class="stat">
             <b>
                 <?php
-                    $sql = "SELECT COUNT(*) AS ile FROM dzieci";
-                    $w = mysqli_query($polaczenie, $sql);
-                    $r = mysqli_fetch_array($w);
-                    echo $r['ile'];
+                $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
+                $zapytanie = "SELECT COUNT(*) AS ile FROM dzieci";
+                $wynik= mysqli_query($polaczenie, $zapytanie);
+                $wiersz = mysqli_fetch_array($wynik);
+                echo $wiersz['ile'];
                 ?>
             </b>
             <p>dzieci w przedszkolu</p>
@@ -62,10 +58,10 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
         <section class="stat">
             <b>
                 <?php
-                    $sql = "SELECT COUNT(*) AS ile FROM rodzice";
-                    $w = mysqli_query($polaczenie, $sql);
-                    $r = mysqli_fetch_array($w);
-                    echo $r['ile'];
+                $zapytanie = "SELECT COUNT(*) AS ile FROM rodzice";
+                $wynik = mysqli_query($polaczenie, $zapytanie);
+                $wiersz = mysqli_fetch_array($wynik);
+                echo $wiersz['ile'];
                 ?>
             </b>
             <p>zapisanych rodziców</p>
@@ -73,10 +69,11 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
         <section class="stat">
             <b>
                 <?php
-                    $sql = "SELECT COUNT(*) AS ile FROM pracownicy";
-                    $w = mysqli_query($polaczenie, $sql);
-                    $r = mysqli_fetch_array($w);
-                 echo $r['ile'];
+                $zapytanie = "SELECT COUNT(*) AS ile FROM pracownicy";
+                $wynik = mysqli_query($polaczenie, $zapytanie);
+                $wiersz = mysqli_fetch_array($wynik);
+                echo $wiersz['ile'];
+                mysqli_close($polaczenie); 
                 ?>
             </b>
             <p>pracowników placówki</p>
@@ -122,26 +119,25 @@ $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
         </ul>
         <p>Nasza placówka oferuje bezpieczne i wspierające środowisko, w którym każda pociecha – bez względu na swoje potrzeby – może rozwijać swoje umiejętności, zainteresowania i pasje.</p>
     </section>
-
 </main>
 <footer>
-    <h2 class="footer_title">Nowości</h2>
-    <div class="Carousel_News_container">
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
-        <div class="BlockElement"><img src="src/Austria.svg" alt="Austria"></div>
+    <h2 class="footer_nowosci">Nowości</h2>
+    <div class="nowosci">
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
+        <div class="element"><img src="src/Austria.svg" alt="Austria"></div>
     </div>
     <b>©Copyright bla bla bla</b>
 </footer>
-<?php mysqli_close($polaczenie); ?>
 </body>
 </html>
