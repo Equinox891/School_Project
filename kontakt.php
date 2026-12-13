@@ -8,12 +8,7 @@
     <link rel="stylesheet" href="css/styl_kontakt.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
-</head>
 <body>
-<?php
-    $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
-?>
     <header><h1>Kontakt</h1></header>
     <nav>
         <a href="index.php">Strona Główna</a>
@@ -28,10 +23,11 @@
             <p>Nasz zespół liczy obecnie
                 <b>
                     <?php
-                        $sql = "SELECT COUNT(*) AS ile FROM pracownicy";
-                        $wynik = mysqli_query($polaczenie, $sql);
-                        $r = mysqli_fetch_array($wynik);
-                        echo $r['ile'];
+                    $polaczenie = mysqli_connect("localhost", "root", "", "aurelian");
+                    $zapytanie = "SELECT COUNT(*) AS ile FROM pracownicy";
+                    $wynik = mysqli_query($polaczenie, $zapytanie);
+                    $wiersz = mysqli_fetch_array($wynik);
+                    echo $wiersz['ile'];
                     ?>
                 </b>
                 pracowników.
@@ -56,19 +52,19 @@
                     <th>Stopień awansu</th>
                 </tr>
                 <?php
-                    $sql = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awansu FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
-                    $wynik = mysqli_query($polaczenie, $sql);
-                    while ($wiersz = mysqli_fetch_array($wynik)) {
-                        echo "<tr>";
-                        echo "<td>" . $wiersz['imie'] . " " . $wiersz['nazwisko'] . "</td>";
-                        echo "<td>" . $wiersz['specjalizacja'] . "</td>";
-                        echo "<td>" . $wiersz['stopien_awansu'] . "</td>";
-                        echo "</tr>";
-                    }
+                $zapytanie = "SELECT p.imie, p.nazwisko, n.specjalizacja, n.stopien_awansu FROM nauczyciele n JOIN pracownicy p ON n.id_pracownika = p.id_pracownika ORDER BY p.nazwisko";
+                $wynik = mysqli_query($polaczenie, $zapytanie);
+                while ($wiersz = mysqli_fetch_array($wynik)) {
+                    echo "<tr>";
+                    echo "<td>" . $wiersz['imie'] . " " . $wiersz['nazwisko'] . "</td>";
+                    echo "<td>" . $wiersz['specjalizacja'] . "</td>";
+                    echo "<td>" . $wiersz['stopien_awansu'] . "</td>";
+                    echo "</tr>";
+                }
+                mysqli_close($polaczenie); 
                 ?>
             </table>
         </section>
     </main>
-<?php mysqli_close($polaczenie); ?>
 </body>
 </html>
