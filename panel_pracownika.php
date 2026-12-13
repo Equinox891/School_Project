@@ -68,12 +68,7 @@ session_start();
             </tr>
             <?php
             if ($nauczyciel) {
-                $zapytanie3 = "SELECT d.imie, d.nazwisko, d.data_przyjecia, r.imie AS r_imie, r.nazwisko AS r_nazwisko, r.relacja, r.telefon, r.email
-                               FROM dzieci d
-                               JOIN dzieci_rodzice dr ON d.id_dziecka = dr.id_dziecka
-                               JOIN rodzice r ON dr.id_rodzica = r.id_rodzica
-                               WHERE d.id_nauczyciela = $idNauczyciela
-                               ORDER BY d.nazwisko";
+                $zapytanie3 = "SELECT d.imie, d.nazwisko, d.data_przyjecia, r.imie AS r_imie, r.nazwisko AS r_nazwisko, r.relacja, r.telefon, r.email FROM dzieci d JOIN dzieci_rodzice dr ON d.id_dziecka = dr.id_dziecka JOIN rodzice r ON dr.id_rodzica = r.id_rodzica WHERE d.id_nauczyciela = $idNauczyciela ORDER BY d.nazwisko";
                 $wynik3 = mysqli_query($polaczenie, $zapytanie3);
                 while ($wiersz = mysqli_fetch_array($wynik3)) {
                     echo "<tr>";
