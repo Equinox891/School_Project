@@ -13,7 +13,11 @@ session_start();
 <body>
 <header>
     <h1>Panel pracownika</h1>
-    <p>Zalogowano jako: <?php echo $_SESSION['imie'] . " " . $_SESSION['nazwisko']; ?></p>
+    <p>Zalogowano jako: 
+    <?php 
+        echo $_SESSION['imie'] . " " . $_SESSION['nazwisko']; 
+    ?>
+    </p>
 </header>
 <nav>
     <a href="index.php">Strona Główna</a>
@@ -24,8 +28,18 @@ session_start();
 </nav>
 <main>
     <section>
-        <h2>Witaj, <?php echo $_SESSION['imie']; ?>!</h2>
-        <p>Twoje stanowisko: <b><?php echo $_SESSION['stanowisko']; ?></b></p>
+        <h2>Witaj, 
+        <?php 
+            echo $_SESSION['imie']; 
+        ?>
+        !</h2>
+        <p>Twoje stanowisko: 
+            <b>
+            <?php 
+                echo $_SESSION['stanowisko']; 
+            ?>
+            </b>
+        </p>
     </section>
 
     <section>
