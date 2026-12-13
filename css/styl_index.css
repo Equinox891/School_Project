@@ -1,39 +1,46 @@
 aside {
-    background-color: #8b5e3c;
+    background-color: firebrick;
     padding: 20px;
-    border-radius: 12px;
-    color: #ffffff;
+    color: white;
     text-align: center;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    width: 220px;
+    margin-right: 20px;
+    position: sticky;
+    top: 80px;
+    float: none;
+    border-radius: 12px;
 }
 
 aside a {
     display: block;
-    color: #ffffff;
+    color: white;
     padding: 5px 0;
 }
 
 aside a:hover {
-    color: #d4b483;
+    color: wheat;
     text-decoration: none;
 }
 
+main {
+    margin-left: 260px;
+}
+
 .hero {
-    background-color: #f5e3e1;
+    background-color: mistyrose;
 }
 
 .statystyki {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    background-color: #6b7f4e;
-    color: #f7f3e8;
+    background-color: midnightblue;
+    color: aliceblue;
     padding: 25px;
-    border-radius: 12px;
     margin-bottom: 20px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
 }
 
 .stat {
@@ -44,10 +51,30 @@ aside a:hover {
 .stat b {
     display: block;
     font-size: 32px;
-    color: #d4b483;
+    color: firebrick;
 }
 
 .stat p {
     font-size: 15px;
     margin-bottom: 0;
+    color: firebrick;
+
+}
+
+@media (max-width: 768px) {
+    aside {
+        position: static;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    main {
+        margin: 0 auto;
+    }
+    .statystyki {
+        flex-direction: column;
+    }
+    .stat {
+        min-width: 100%;
+    }
 }
