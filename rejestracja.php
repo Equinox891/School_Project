@@ -38,7 +38,7 @@
                     if ($wynik) {
                         $id = mysqli_insert_id($polaczenie);
 
-                        if ($stanowisko == "Nauczyciel") {
+                        if (strtolower(trim($stanowisko)) === 'nauczyciel') {
                             $zapytanie2 = "INSERT INTO nauczyciele (id_pracownika, tytul_zawodowy, specjalizacja, stopien_awansu, data_certyfikatu) VALUES ($id, 'mgr', 'edukacja przedszkolna', 'stażysta', '2024-01-01')";
                             mysqli_query($polaczenie, $zapytanie2);
                         }
